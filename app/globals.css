@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-instrument-sans);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+}
+
+:root {
+  --background: #f4fbfc;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: #ffffff;
+  --ink: #183640;
+  --muted: #58757c;
+  --primary: #216272;
+  --primary-soft: #d6eef1;
+  --accent: #173f4a;
+  --line: rgba(33, 98, 114, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.88), transparent 24%),
+    radial-gradient(circle at top right, rgba(214, 238, 241, 0.9), transparent 30%),
+    linear-gradient(180deg, #f7fcfd 0%, #f1f8f9 45%, #edf5f7 100%);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+::selection {
+  background: rgba(33, 98, 114, 0.22);
+  color: #0f2831;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-14 sm:py-20 lg:py-28;
+  }
+
+  .glass-panel {
+    @apply rounded-[28px] border border-white/70 bg-white/78 shadow-[0_24px_80px_rgba(19,63,74,0.08)] backdrop-blur-xl;
+  }
+
+  .soft-card {
+    @apply rounded-[28px] border border-white/70 bg-white/84 shadow-[0_16px_48px_rgba(19,63,74,0.06)];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-[color:var(--line)] bg-white/70 px-3 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-[color:var(--muted)] sm:px-4 sm:text-[0.72rem] sm:tracking-[0.28em];
+  }
+
+  .section-title {
+    @apply font-display text-[2.15rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-[3rem] lg:text-[3.85rem];
+  }
+
+  .section-copy {
+    @apply text-[0.98rem] leading-7 text-[color:var(--muted)] sm:text-lg;
+  }
+
+  .grid-stroke {
+    background-image:
+      linear-gradient(to right, rgba(33, 98, 114, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(33, 98, 114, 0.08) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .floating-orb {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .glass-panel,
+  .soft-card {
+    border-radius: 24px;
+  }
+}
