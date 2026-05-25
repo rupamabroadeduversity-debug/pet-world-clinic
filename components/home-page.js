@@ -537,9 +537,53 @@ export function HomePage() {
                 </Reveal>
               </div>
 
-              <Reveal>
-                <ContactForm whatsappUrl={siteData.whatsappUrl} />
-              </Reveal>
+              <div className="grid gap-6">
+                <Reveal>
+                  <ContactForm whatsappUrl={siteData.whatsappUrl} />
+                </Reveal>
+
+                <Reveal className="soft-card overflow-hidden p-3 sm:p-4" data-gsap-card="true">
+                  <div className="grid gap-4">
+                    <div className="px-3 pt-2 sm:px-4">
+                      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[color:var(--muted)]">
+                        Find us
+                      </p>
+                      <h3 className="mt-2 font-display text-3xl text-[color:var(--ink)]">
+                        Open the clinic in Google Maps
+                      </h3>
+                      <p className="mt-2 text-sm leading-7 text-[color:var(--muted)] sm:text-base">
+                        Use the live map for directions to Pet World Clinic in
+                        Usha Park, Bansdroni.
+                      </p>
+                    </div>
+
+                    <iframe
+                      title="Pet World Clinic on Google Maps"
+                      src={siteData.mapEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="h-[320px] w-full rounded-[28px] border border-white/70 bg-white"
+                    />
+
+                    <div className="flex flex-wrap items-center justify-between gap-4 px-3 pb-2 sm:px-4">
+                      <p className="text-sm leading-6 text-[color:var(--muted)]">
+                        {siteData.location}
+                      </p>
+                      <MagneticButton
+                        href={siteData.directionsUrl}
+                        external
+                        variant="secondary"
+                        ariaLabel="Open Pet World Clinic in Google Maps"
+                      >
+                        <span className="mr-2">
+                          <IconMap />
+                        </span>
+                        Open map
+                      </MagneticButton>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
             </div>
           </section>
         </main>
